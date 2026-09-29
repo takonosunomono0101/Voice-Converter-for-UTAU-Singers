@@ -1,0 +1,4 @@
+{
+  "Name": "resampler",
+  "Arguments": "\"{input}\" \"{output}\" {pitch} {flags}"
+}
