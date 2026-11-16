@@ -370,6 +370,7 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "MainForm";
             Text = "Voice Converter for UTAU Singers";
+            Shown += MainForm_Shown;
             ResumeLayout(false);
             PerformLayout();
         }
