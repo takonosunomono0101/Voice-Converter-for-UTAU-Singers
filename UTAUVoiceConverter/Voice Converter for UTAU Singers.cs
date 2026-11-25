@@ -292,7 +292,7 @@ namespace UTAUVoiceConverter
         {
 
         }
-        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        private void Form1_FormClosing(object? sender, FormClosingEventArgs e)
         {
             try
             {
@@ -409,12 +409,12 @@ namespace UTAUVoiceConverter
             UpdateEngineStatus();
         }
 
-        private void cmbPreset_SelectedIndexChanged(object sender, EventArgs e)
+        private void cmbPreset_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (cmbPreset.SelectedIndex <= 0)
                 return;
 
-            string presetName = cmbPreset.SelectedItem!.ToString();
+            string presetName = cmbPreset.SelectedItem?.ToString() ?? string.Empty;
 
             Preset? preset = presetService.LoadAll()
                 .FirstOrDefault(p => p.Name == presetName);
@@ -433,7 +433,7 @@ namespace UTAUVoiceConverter
                 return;
             }
 
-            string name = cmbPreset.SelectedItem.ToString();
+            string name = cmbPreset.SelectedItem?.ToString() ?? string.Empty;
 
             if (string.IsNullOrEmpty(name))
             {
@@ -564,7 +564,7 @@ namespace UTAUVoiceConverter
 
             cmbEngine.SelectedIndex = 1;
         }
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void comboBox1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (isLoadingSettings)
                 return;

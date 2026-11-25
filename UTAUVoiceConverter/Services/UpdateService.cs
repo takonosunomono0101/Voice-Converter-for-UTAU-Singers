@@ -25,10 +25,11 @@ namespace UTAUVoiceConverter.Services
 
             using CancellationTokenSource checkTimeout = new(TimeSpan.FromSeconds(15));
             using HttpResponseMessage response = await HttpClient.GetAsync(LatestReleaseApi, checkTimeout.Token);
-            if (!response.IsSuccessStatusCode)
+            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {
                 return null;
             }
+            response.EnsureSuccessStatusCode();
 
             await using Stream content = await response.Content.ReadAsStreamAsync(checkTimeout.Token);
             GitHubRelease? release = await JsonSerializer.DeserializeAsync<GitHubRelease>(content, cancellationToken: checkTimeout.Token);
@@ -246,7 +247,9 @@ namespace UTAUVoiceConverter.Services
                     Add-Type -AssemblyName System.Windows.Forms
                     [System.Windows.Forms.MessageBox]::Show(
                         "アップデートを適用できませんでした。既存のファイルを確認してから再度お試しください。`r`n`r`n$($_.Exception.Message)",
-                        'アップデート', 'OK', 'Error') | Out-Null
+                        'アップデート',
+                        [System.Windows.Forms.MessageBoxButtons]::OK,
+                        [System.Windows.Forms.MessageBoxIcon]::Error) | Out-Null
                 }
                 finally {
                     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue }
@@ -259,6 +262,8 @@ namespace UTAUVoiceConverter.Services
 
         private sealed class GitHubRelease
         {
+            public GitHubRelease() { }
+
             [JsonPropertyName("tag_name")]
             public string TagName { get; set; } = "";
 
@@ -277,6 +282,8 @@ namespace UTAUVoiceConverter.Services
 
         private sealed class GitHubAsset
         {
+            public GitHubAsset() { }
+
             [JsonPropertyName("name")]
             public string Name { get; set; } = "";
 

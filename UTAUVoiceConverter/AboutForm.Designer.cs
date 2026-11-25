@@ -34,12 +34,13 @@
             label1 = new Label();
             label2 = new Label();
             btnOK = new Button();
+            btnCheckUpdates = new Button();
             pictureBox1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
-            // 
+            //
             // lblTitle
-            // 
+            //
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 128);
             lblTitle.Location = new Point(70, 102);
@@ -82,13 +83,23 @@
             // btnOK
             // 
             btnOK.BackColor = SystemColors.Control;
-            btnOK.Location = new Point(187, 234);
+            btnOK.Location = new Point(92, 234);
             btnOK.Name = "btnOK";
             btnOK.Size = new Size(94, 29);
             btnOK.TabIndex = 4;
             btnOK.Text = "OK";
             btnOK.UseVisualStyleBackColor = false;
             btnOK.Click += button1_Click;
+            // 
+            // btnCheckUpdates
+            // 
+            btnCheckUpdates.Location = new Point(196, 234);
+            btnCheckUpdates.Name = "btnCheckUpdates";
+            btnCheckUpdates.Size = new Size(170, 29);
+            btnCheckUpdates.TabIndex = 6;
+            btnCheckUpdates.Text = "アップデートを確認";
+            btnCheckUpdates.UseVisualStyleBackColor = true;
+            btnCheckUpdates.Click += btnCheckUpdates_Click;
             // 
             // pictureBox1
             // 
@@ -105,6 +116,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(458, 272);
             Controls.Add(pictureBox1);
+            Controls.Add(btnCheckUpdates);
             Controls.Add(btnOK);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -126,6 +138,7 @@
         private Label label1;
         private Label label2;
         private Button btnOK;
+        private Button btnCheckUpdates;
         private PictureBox pictureBox1;
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,7 +12,7 @@ namespace UTAUVoiceConverter.Models
 
         public string OutputFolder { get; set; } = "";
 
-        public string EnginePath { get; set; }
+        public string EnginePath { get; set; } = "";
 
         public string Flags { get; set; } = "";
 

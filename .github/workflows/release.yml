@@ -34,7 +34,7 @@ jobs:
             --runtime win-x64 `
             --self-contained true `
             "-p:Version=$version" `
-            "-p:PublishDir=$publishDirectory\"
+            "-p:PublishDir=$publishDirectory"
           if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
 
           $archivePath = Join-Path $env:RUNNER_TEMP 'VoiceConverter-win-x64.zip'
