@@ -94,6 +94,9 @@ Voice Converter for UTAU SingersはUTAU向けエンジンを用いてUTAU音源�
 - C#
 - .NET 10
 
+## バグ報告・リクエストについて
+バグの報告やリクエストなどは以下の連絡先もしくはGitHubのIssuesまたはPull requestsにお願いいたします。
+
 ## 連絡先
 
 ご連絡はX（旧Twitter）の方が確認しやすいため、できるだけこちらをご利用ください。
