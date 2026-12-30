@@ -25,7 +25,7 @@ Voice Converter for UTAU SingersはUTAU向けエンジンを用いてUTAU音源�
 
 ## ダウンロードとインストール
 
-1.[GitHub Releases](https://github.com/takonosunomono0101/Voice-Converter-for-UTAU-Singers/releases)からLatestタグが付いた最新版のZIPファイルをダウンロードします。
+1. [GitHub Releases](https://github.com/takonosunomono0101/Voice-Converter-for-UTAU-Singers/releases)からLatestタグが付いた最新版のZIPファイルをダウンロードします。
 2. ZIPファイルを展開し、任意の場所に保存します。
 アンインストールするときは、インストールしたフォルダーを削除してください。設定ファイルやプリセットも同じフォルダー内に保存されるため、必要な場合は削除前にバックアップしてください。
 
